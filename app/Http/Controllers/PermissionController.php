@@ -14,16 +14,16 @@ class PermissionController extends Controller
     public function index(): Response
     {
         $users = User::with('permissions')->get()->map(fn(User $user) => [
-            'id'          => $user->id,
-            'name'        => $user->name,
-            'email'       => $user->email,
+            'id' => $user->id,
+            'name' => $user->name,
+            'email' => $user->email,
             'permissions' => $user->permissions->pluck('name'),
         ]);
 
         $permissions = Permission::pluck('name');
 
         return Inertia::render('permissions/Index', [
-            'users'       => $users,
+            'users' => $users,
             'permissions' => $permissions,
         ]);
     }
@@ -31,7 +31,7 @@ class PermissionController extends Controller
     public function update(Request $request, User $user): RedirectResponse
     {
         $validated = $request->validate([
-            'permissions'   => 'array',
+            'permissions' => 'array',
             'permissions.*' => 'string|exists:permissions,name',
         ]);
 

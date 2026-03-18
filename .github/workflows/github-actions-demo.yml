@@ -1,0 +1,8 @@
+name: github-actions-demo.yml
+on: [push]
+
+jobs:
+  Explore-GithubActions:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "El trabajo automatizado ha comenzado por ${{ github.event_name }}"

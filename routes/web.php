@@ -4,11 +4,18 @@ use App\Http\Controllers\ModalController;
 use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
-use Laravel\Fortify\Features;
+use App\Http\Controllers\Auth\KeycloakController;
 
-Route::inertia('/', 'Welcome', [
-    'canRegister' => Features::enabled(Features::registration()),
-])->name('home');
+Route::inertia('/', 'Welcome')->name('home');
+
+Route::get('/register', [KeycloakController::class, 'create'])->name('register');
+Route::get('/auth/keycloak', [KeycloakController::class, 'redirect'])->name('keycloak.redirect');
+Route::get('/auth/keycloak/callback', [KeycloakController::class, 'callback'])->name('keycloak.callback');
+Route::post('/auth/keycloak/register', [KeycloakController::class, 'store'])->name('keycloak.store');
+Route::get('/logout-kc', [KeycloakController::class, 'logoutKc'])->middleware('web')->name('logout');
+Route::get('/login', function () {
+    return redirect('/auth/keycloak');
+})->name('login');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'Dashboard')->name('dashboard');

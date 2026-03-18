@@ -11,6 +11,7 @@ import UserInfo from '@/components/UserInfo.vue';
 import { logout } from '@/routes';
 import { edit } from '@/routes/profile';
 import type { User } from '@/types';
+import { logoutKc } from '@/actions/App/Http/Controllers/Auth/KeycloakController';
 
 type Props = {
     user: User;
@@ -40,15 +41,15 @@ defineProps<Props>();
     </DropdownMenuGroup>
     <DropdownMenuSeparator />
     <DropdownMenuItem :as-child="true">
-        <Link
+        <a
             class="block w-full cursor-pointer"
-            :href="logout()"
+            :href="logoutKc().url"
             @click="handleLogout"
             as="button"
             data-test="logout-button"
         >
             <LogOut class="mr-2 h-4 w-4" />
             Log out
-        </Link>
+        </a>
     </DropdownMenuItem>
 </template>
